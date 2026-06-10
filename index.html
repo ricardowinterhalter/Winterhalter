@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador en Línea 2026 - Winterhalter Chile</title>
+    <style>
+        :root {
+            --primary-blue: #0087cb;
+            --light-blue: #7bc1eb;
+            --dark-blue: #005a87;
+            --bg-gray: #f4f7f9;
+            --text-dark: #333333;
+            --discount-red: #d9534f;
+            --accent-orange: #ff6600;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--primary-blue);
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #666;
+            margin: 0;
+            font-size: 16px;
+        }
+
+        h2 {
+            color: var(--dark-blue);
+            border-left: 5px solid var(--light-blue);
+            padding-left: 10px;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .flex-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .flex-group > div {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        select#descuento {
+            border: 1.5px solid var(--discount-red);
+            font-weight: bold;
+            color: var(--discount-red);
+        }
+
+        /* Bloque Dinámico para Ósmosis AT */
+        .osmosis-panel {
+            background-color: #f0f9ff;
+            border: 1.5px dashed var(--primary-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .osmosis-panel label {
+            color: var(--dark-blue);
+        }
+
+        .osmosis-panel select {
+            border: 1px solid var(--primary-blue);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* Sección de Resultados */
+        .results-box {
+            background-color: #f8fafc;
+            border: 2px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .results-box h3 {
+            color: var(--primary-blue);
+            margin-top: 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .res-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .res-row.discount-row {
+            color: var(--discount-red);
+            font-weight: 600;
+        }
+
+        .res-row.total {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--dark-blue);
+            border-bottom: 2px solid var(--dark-blue);
+            padding-top: 15px;
+        }
+
+        .imahe-box {
+            background-color: #e6f4fc;
+            border-left: 5px solid #0087cb;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .imahe-box h4 {
+            margin: 0 0 5px 0;
+            color: var(--dark-blue);
+        }
+
+        .footer-notes {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Cotizador de Ventas Winterhalter Chile 2026</h1>
+        <p>Herramienta Interna de Cálculo Rápido Comercial</p>
+    </div>
+
+    <div class="grid">
+        <div>
+            <h2>1. Selección de Equipos y Tratamiento</h2>
+            
+            <div class="form-group">
+                <label for="lavavajillas">Lavavajillas Principal:</label>
+                <select id="lavavajillas" onchange="evaluarEquipoYCalcular()">
+                    <option value="0" data-cat="Ninguno" data-allow-at="false">-- Seleccione un Equipo --</option>
+                    <option value="7208000" data-cat="Bajo Mostrador" data-allow-at="true">UC-S 380V/50Hz ($7.208.000)</option>
+                    <option value="7855000" data-cat="Bajo Mostrador" data-allow-at="true">UC-M 380V/50Hz ($7.855.000)</option>
+                    <option value="8610000" data-cat="Bajo Mostrador" data-allow-at="true">UC-L 380V/50Hz ($8.610.000)</option>
+                    <option value="10337800" data-cat="Bajo Mostrador" data-allow-at="true">UC-XL 380V/50Hz ($10.337.800)</option>
+                    <option value="8983780" data-cat="Bajo Mostrador" data-allow-at="true">UC-M Energy 380V ($8.983.780)</option>
+                    <option value="15426400" data-cat="Capota" data-allow-at="true">PT-M 380V/50Hz ($15.426.400)</option>
+                    <option value="18129000" data-cat="Capota" data-allow-at="true">PT-L 380V/50Hz ($18.129.000)</option>
+                    <option value="18967000" data-cat="Capota" data-allow-at="true">PT-XL 380V ($18.967.000)</option>
+                    <option value="18702220" data-cat="Capota" data-allow-at="true">PT-L Energy 380V ($18.702.220)</option>
+                    <option value="21846000" data-cat="Lava Utensilios" data-allow-at="false">UF-M 380V/50Hz ($21.846.000)</option>
+                    <option value="23745000" data-cat="Lava Utensilios" data-allow-at="false">UF-L 380V/50Hz ($23.745.000)</option>
+                    <option value="31182000" data-cat="Lava Utensilios" data-allow-at="false">UF-XL 380V/50Hz ($31.182.000)</option>
+                    <option value="27588000" data-cat="Lava Utensilios" data-allow-at="false">UF-L Energy 380V ($27.588.000)</option>
+                    <option value="34509000" data-cat="Lava Utensilios" data-allow-at="false">UF-XL Energy 380V ($34.509.000)</option>
+                    <option value="5338000" data-cat="Bajo Mostrador" data-allow-at="false">U50 380V/50 Hz ($5.338.000)</option>
+                    <option value="8092000" data-cat="Capota" data-allow-at="false">P50 380V/50 Hz ($8.092.000)</option>
+                    <option value="19347000" data-cat="Tren compacto" data-allow-at="false">C50M 380V/50Hz ($19.347.000)</option>
+                    <option value="21655000" data-cat="Tren compacto" data-allow-at="false">C50-L 380V/50Hz ($21.655.000)</option>
+                    <option value="3410000" data-cat="Bajo Mostrador" data-allow-at="false">Classeq C3000 ($3.410.000)</option>
+                    <option value="4070000" data-cat="Bajo Mostrador" data-allow-at="false">Classeq C6000 ($4.070.000)</option>
+                    <option value="6604000" data-cat="Capota" data-allow-at="false">Classeq CP9000 ($6.604.000)</option>
+                    <option value="9202000" data-cat="Capota" data-allow-at="false">Classeq CP9000SR 230V ($9.202.000)</option>
+                </select>
+            </div>
+
+            <div id="panelOsmosis" class="osmosis-panel" style="display: none;">
+                <label for="osmosisAT">💡 <strong>Tratamiento Adicional Recomendado (Ósmosis AT):</strong></label>
+                <select id="osmosisAT" onchange="calcularCotizacion()">
+                    <option value="0">-- No añadir Ósmosis AT --</option>
+                    <option value="3572000">Ósmosis Inversa AT-S ($3.572.000)</option>
+                    <option value="5949000">Ósmosis Inversa AT-M ($5.949.000)</option>
+                </select>
+                <small style="color:#555; display:block; margin-top:5px;">Habilitado exclusivamente para líneas UC y PT.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="tratamiento">Tratamiento de Agua Estándar (Ablandador / Osmosis General):</label>
+                <select id="tratamiento" onchange="calcularCotizacion()">
+                    <option value="0">-- Ninguno --</option>
+                    <option value="1847000">MonoMatik 3 ($1.847.000)</option>
+                    <option value="3437000">Duomatik 3 ($3.437.000)</option>
+                    <option value="3572000">AT-S ($3.572.000)</option>
+                    <option value="5949000">AT-M ($5.949.000)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="descuento" style="color: var(--discount-red);">Aplicar Descuento Comercial (Máquina + Aguas):</label>
+                <select id="descuento" onchange="calcularCotizacion()">
+                    <option value="0">Sin Descuento</option>
+                    <option value="5">5% de Descuento</option>
+                    <option value="10">10% de Descuento</option>
+                    <option value="15">15% de Descuento</option>
+                    <option value="20">20% de Descuento</option>
+                    <option value="25">25% de Descuento</option>
+                    <option value="30">30% de Descuento</option>
+                    <option value="35">35% de Descuento</option>
+                    <option value="40">40% de Descuento</option>
+                    <option value="45">45% de Descuento</option>
+                </select>
+            </div>
+
+            <h2>2. Despacho y Servicios Técnicos</h2>
+            
+            <div class="form-group">
+                <label for="transporte">Zona de Despacho (Transporte):</label>
+                <select id="transporte" onchange="calcularCotizacion()">
+                    <option value="0">-- No requiere despacho --</option>
+                    <option value="150000">Región Metropolitana ($150.000)</option>
+                    <option value="300000">Fuera de Región Metropolitana ($300.000)</option>
+                </select>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="chkInstalacion" onchange="calcularCotizacion()" checked>
+                <label for="chkInstalacion">Incluir Servicio de Instalación Estándar</label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="chkPreinstalacion" onchange="calcularCotizacion()">
+                <label for="chkPreinstalacion">Incluir Visita de Preinstalación ($91.280)</label>
+            </div>
+
+            <h2>3. Plan de Mantenimiento Preventivo</h2>
+            <div class="flex-group">
+                <div class="form-group">
+                    <label for="mantenimiento">Plan Base (Anual):</label>
+                    <select id="mantenimiento" onchange="calcularCotizacion()">
+                        <option value="0">-- Sin contrato --</option>
+                        <option value="1071360">Básico Bajo Mesón ($1.071.360/año)</option>
+                        <option value="1166400">Básico Capota ($1.166.400/año)</option>
+                        <option value="1360800">Básico Tren Compacto ($1.360.800/año)</option>
+                        <option value="1360800">Básico Lava Utensilios ($1.360.800/año)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="max-width: 120px;">
+                    <label for="aniosMantencion">Duración:</label>
+                    <select id="aniosMantencion" onchange="calcularCotizacion()">
+                        <option value="1">1 Año</option>
+                        <option value="3">3 Años</option>
+                        <option value="5">5 Años</option>
+                        <option value="7">7 Años</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="results-box">
+                <h3>Resumen del Presupuesto (CLP)</h3>
+                
+                <div class="res-row">
+                    <span>Valor Lista Máquina (Neto):</span>
+                    <span id="lblNetoMaquina">$0</span>
+                </div>
+                <div class="res-row">
+                    <span>Tratamiento Agua Estándar (Neto):</span>
+                    <span id="lblNetoTratamiento">$0</span>
+                </div>
+                <div class="res-row" id="rowNetoOsmosisAT" style="display:none;">
+                    <span>Tratamiento Extra Ósmosis AT (Neto):</span>
+                    <span id="lblNetoOsmosisAT">$0</span>
+                </div>
+                
+                <div class="res-row discount-row" id="divDescuento" style="display:none;">
+                    <span id="lblPorcentajeDesc">Descuento (0%):</span>
+                    <span id="lblValorDescuento">-$0</span>
+                </div>
+
+                <div class="res-row">
+                    <span>Costo de Instalación Técnico Certificado:</span>
+                    <span id="lblCostoInstalacion">$0</span>
+                </div>
+                <div class="res-row">
+                    <span>Visita Preinstalación / Diagnóstico:</span>
+                    <span id="lblCostoPreinst">$0</span>
+                </div>
+                <div class="res-row">
+                    <span>Costo Despacho / Logística:</span>
+                    <span id="lblCostoTransporte">$0</span>
+                </div>
+                <div class="res-row">
+                    <span>Contrato Mantención (<span id="lblAniosResumen">1</span> Año/s):</span>
+                    <span id="lblCostoMantencion">$0</span>
+                </div>
+                
+                <div style="margin-top: 15px;"></div>
+                
+                <div class="res-row">
+                    <span><strong>SUBTOTAL (Neto con Desc.):</strong></span>
+                    <span id="lblSubtotalNeto" style="font-weight:bold;">$0</span>
+                </div>
+                <div class="res-row">
+                    <span>IVA (19%):</span>
+                    <span id="lblIva">$0</span>
+                </div>
+                <div class="res-row total">
+                    <span>TOTAL COMPRA (IVA Inc.):</span>
+                    <span id="lblTotal">$0</span>
+                </div>
+
+                <div class="imahe-box">
+                    <h4>Financiamiento Distribuidor IMAHE</h4>
+                    <p style="margin: 5px 0 10px 0; font-size: 13px; color: #444;">Opción de Pago en 12 cuotas precio contado (Sujeto a evaluación comercial de Imahe).</p>
+                    <div class="res-row" style="border:none; padding:0;">
+                        <span><strong>12 Cuotas Mensuales de:</strong></span>
+                        <span id="lblCuotasImahe" style="font-size: 18px; font-weight: bold; color: var(--accent-orange);">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-notes">
+                <strong>Notas Legales y Comerciales de la Tarifa 2026:</strong><br>
+                • Los precios de los equipos no incluyen adecuaciones eléctricas, hidráulicas ni sanitarias, las cuales deben ser ejecutadas previamente por el cliente.<br>
+                • La instalación obligatoriamente debe ser realizada por un técnico certificado de Winterhalter.<br>
+                • <strong>Garantía Extendida:</strong> Los equipos cuentan con 12 meses de garantía, extensibles automáticamente a 24 meses si el cliente contrata un plan de químicos anual con Winterhalter.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const tarifasInstalacion = {
+        "Bajo Mostrador": 206416,
+        "Capota": 215152,
+        "Lava Utensilios": 246389,
+        "Tren compacto": 650317,
+        "Ninguno": 0
+    };
+
+    function formatoMoneda(valor) {
+        return '$' + Math.round(valor).toLocaleString('es-CL');
+    }
+
+    // Evalúa si el equipo permite Ósmosis AT antes de procesar el cálculo global
+    function evaluarEquipoYCalcular() {
+        const selectLavavajillas = document.getElementById("lavavajillas");
+        const allowAT = selectLavavajillas.options[selectLavavajillas.selectedIndex].getAttribute("data-allow-at") === "true";
+        const panelOsmosis = document.getElementById("panelOsmosis");
+        const selectOsmosisAT = document.getElementById("osmosisAT");
+
+        if (allowAT) {
+            panelOsmosis.style.display = "block";
+        } else {
+            panelOsmosis.style.display = "none";
+            selectOsmosisAT.value = "0"; // Resetea el valor si se cambia a una máquina que no lo usa
+        }
+
+        calcularCotizacion();
+    }
+
+    function calcularCotizacion() {
+        // 1. Obtener inputs de Máquina y Tratamientos
+        const selectLavavajillas = document.getElementById("lavavajillas");
+        const precioMaquina = parseFloat(selectLavavajillas.value);
+        const categoria = selectLavavajillas.options[selectLavavajillas.selectedIndex].getAttribute("data-cat");
+        
+        const precioTratamientoEstandart = parseFloat(document.getElementById("tratamiento").value);
+        const precioOsmosisAT = parseFloat(document.getElementById("osmosisAT").value) || 0;
+
+        // Mostrar u ocultar la fila de Ósmosis AT en el bloque de resultados
+        if (precioOsmosisAT > 0) {
+            document.getElementById("rowNetoOsmosisAT").style.display = "flex";
+            document.getElementById("lblNetoOsmosisAT").innerText = formatoMoneda(precioOsmosisAT);
+        } else {
+            document.getElementById("rowNetoOsmosisAT").style.display = "none";
+        }
+
+        // 2. Calcular Descuento Comercial (Aplica a máquina + agua estándar + ósmosis AT)
+        const porcentajeDescuento = parseFloat(document.getElementById("descuento").value);
+        const sumaEquipos = precioMaquina + precioTratamientoEstandart + precioOsmosisAT;
+        const valorDescuento = (sumaEquipos * porcentajeDescuento) / 100;
+
+        if (porcentajeDescuento > 0 && sumaEquipos > 0) {
+            document.getElementById("divDescuento").style.display = "flex";
+            document.getElementById("lblPorcentajeDesc").innerText = "Descuento Aplicado (" + porcentajeDescuento + "%):";
+            document.getElementById("lblValorDescuento").innerText = "-" + formatoMoneda(valorDescuento);
+        } else {
+            document.getElementById("divDescuento").style.display = "none";
+        }
+
+        // 3. Obtener Servicios Técnicos
+        let costoInstalacion = 0;
+        if (document.getElementById("chkInstalacion").checked) {
+            costoInstalacion = tarifasInstalacion[categoria] || 0;
+        }
+
+        let costoPreinst = 0;
+        if (document.getElementById("chkPreinstalacion").checked) {
+            costoPreinst = 91280;
+        }
+
+        // 4. Despacho y Mantenimiento Progresivo
+        const costoTransporte = parseFloat(document.getElementById("transporte").value);
+        const precioBaseMantencion = parseFloat(document.getElementById("mantenimiento").value);
+        const aniosMantencion = parseInt(document.getElementById("aniosMantencion").value);
+        const costoTotalMantencion = precioBaseMantencion * aniosMantencion;
+
+        document.getElementById("lblAniosResumen").innerText = aniosMantencion;
+
+        // --- CÁLCULOS COMERCIALES TOTALES ---
+        const subtotalNeto = (sumaEquipos - valorDescuento) + costoInstalacion + costoPreinst + costoTransporte + costoTotalMantencion;
+        const iva = subtotalNeto * 0.19;
+        const totalConIva = subtotalNeto + iva;
+        
+        // Simulación Crédito Imahe
+        const valorCuotaImahe = totalConIva / 12;
+
+        // --- RENDERIZAR INTERFAZ ---
+        document.getElementById("lblNetoMaquina").innerText = formatoMoneda(precioMaquina);
+        document.getElementById("lblNetoTratamiento").innerText = formatoMoneda(precioTratamientoEstandart);
+        document.getElementById("lblCostoInstalacion").innerText = formatoMoneda(costoInstalacion);
+        document.getElementById("lblCostoPreinst").innerText = formatoMoneda(costoPreinst);
+        document.getElementById("lblCostoTransporte").innerText = formatoMoneda(costoTransporte);
+        document.getElementById("lblCostoMantencion").innerText = formatoMoneda(costoTotalMantencion);
+        
+        document.getElementById("lblSubtotalNeto").innerText = formatoMoneda(subtotalNeto);
+        document.getElementById("lblIva").innerText = formatoMoneda(iva);
+        document.getElementById("lblTotal").innerText = formatoMoneda(totalConIva);
+        
+        document.getElementById("lblCuotasImahe").innerText = formatoMoneda(valorCuotaImahe) + " c/u";
+    }
+
+    window.onload = function() {
+        calcularCotizacion();
+    };
+</script>
+
+</body>
+</html>
